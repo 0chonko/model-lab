@@ -2,3 +2,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 runs/
+systems/fused_dispatch/bench/*.bin
+systems/fused_dispatch/bench/logs/
+systems/fused_dispatch/v*/fused_moe

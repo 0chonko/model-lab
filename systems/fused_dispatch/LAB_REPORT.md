@@ -32,7 +32,7 @@ Medians are from [`timings.csv`](timings.csv). v6 is lower than PyTorch on three
 
 ## 5. Verification
 
-The timing table has all four shapes and PyTorch/v4–v7 entries. It reports no output correctness, so timings imply no correctness result. Triton cells are empty; README attributes the failed attempts to missing `Python.h` (`README.md`, line 34). Kernel source, raw trial values, and full environment manifest are unavailable.
+The timing table has all four shapes and PyTorch/v4–v7 entries. The original PyTorch baseline and CUDA v4–v7 sources, input generator, and pack checker are now included with the experiment. Historical raw trial values and a full environment manifest remain unavailable. Triton cells are empty; README attributes the failed attempts to missing `Python.h` (`README.md`, line 34).
 
 ## 6. Decision
 
@@ -40,4 +40,4 @@ The timing table has all four shapes and PyTorch/v4–v7 entries. It reports no 
 
 ## 7. Appendix
 
-Sources: [`README.md`](README.md), [`timings.csv`](timings.csv), [`results.png`](results.png). `baseline` is PyTorch gather; v4–v7 are global histogram/scalar pack, privatized histogram, vectorized pack, and warp top-2 plus vectorized pack.
+Sources: [`README.md`](README.md), [`timings.csv`](timings.csv), [`results.png`](results.png), [PyTorch baseline](router_baseline.py), [input generator](gen_tokens.py), [pack checker](log_route.h), and CUDA [v4](v4/fused_moe.cu), [v5](v5/fused_moe.cu), [v6](v6/fused_moe.cu), and [v7](v7/fused_moe.cu). `baseline` is PyTorch gather; v4–v7 are global histogram/scalar pack, privatized histogram, vectorized pack, and warp top-2 plus vectorized pack. `gen_tokens.h` loads generated binary inputs.
