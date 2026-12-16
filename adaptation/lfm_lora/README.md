@@ -28,6 +28,29 @@ The final scores come from the blog’s unified re-score. The old parser treated
 
 Dots mark the checkpoint with the highest validation exact match. In the hard-row oversampling run, smoothed training loss continued to fall after epoch 3 while validation exact match dropped from 73/93 to 66/93. The longer-context mixed-data run also saw about four times as many training tokens as the 1,536-token MLP runs, so the table compares recipes with different budgets. [Original LoRA ablation write-up](https://0chonko.github.io/blog/teaching-a-700m-model-to-cut-catalogs-lora-on-an-8gb-gpu/)
 
+## LFM2-700M LoRA experiments — 2026-12-16
+
+The artifact window was 00:21–03:03 CET; evaluation was complete by 03:03 CET. Both runs were scored on the same 116 evaluation rows with the same scorer. This cohort differs from the 93-row benchmark above. The runs also differ in training recipe and target modules, so the results do not isolate one change.
+
+### `clean-long-700m-qkv-mlp`
+
+- **Model:** `LiquidAI/LFM2-700M`
+- **Training:** 839 clean and 131 reconstructed examples
+- **LoRA:** seed 42; rank 16; alpha 32; dropout 0.05
+- **Target modules:** attention and MLP projections
+- **Training endpoint:** checkpoint 1505
+- **Best observed result:** checkpoint 1204 — 77/116 exact; mean per-row bag-of-exact-span F1 0.9042
+
+### `clean-plus-r3132-700m-3060`
+
+- **Model:** `LiquidAI/LFM2-700M`
+- **LoRA:** rank 16; alpha 32; dropout 0.05
+- **Target modules:** differ from `clean-long-700m-qkv-mlp`
+- **Other training arguments:** unverified
+- **Best observed result:** checkpoint 1204 — 74/116 exact; mean per-row bag-of-exact-span F1 0.8763
+
+Metrics come from existing run artifacts; the models were not rerun for this update. Exact match requires the full ordered span list to match. F1 is the mean of per-row F1 scores, computed from multiset overlap of exact spans without regard to order.
+
 ## Checkpoint evaluation data
 
 The [checkpoint score CSV](clean_checkpoint_scores.csv) contains 41 recorded evaluations on the same 93-row clean catalog split, run on an RTX 3060 Ti (8 GB). Exact match requires the entire ordered list to match. Mean span F1 averages bag-of-exact-span F1 over rows. The four bucket columns give exact matches over rows grouped by the gold span count. Evaluation time is in seconds for all 93 rows.
