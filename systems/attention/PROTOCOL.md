@@ -119,7 +119,7 @@ From this directory:
 python3 pad_waste.py --check-only
 python3 pad_waste.py
 python3 pad_waste.py --pilot runs/<pilot-id>
-python3 summarize.py runs/<main-id>
+python3 analyze.py  # reads results/*.csv
 ```
 
 `--case original` (repeatable) restricts both commands for a smoke run.

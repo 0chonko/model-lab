@@ -1,4 +1,12 @@
-"""Verify and time exact-length versus padded PyTorch SDPA."""
+"""Verify and time exact-length versus padded PyTorch SDPA.
+
+Usage:  python pad_waste.py --check-only        (small FP64 oracle, CPU or GPU)
+        python pad_waste.py [--pilot runs/<id>]  (needs a CUDA GPU)
+Inputs: none; random Q, K and V tensors from fixed seeds
+Output: runs/<id>/ with one JSON file per worker process
+
+run_variants.py reuses its workloads, checks and timing.
+"""
 
 import argparse
 import gc

@@ -51,5 +51,5 @@ observed SDPA backend. The other comparisons are exploratory.
 ```sh
 python3 run_variants.py
 python3 run_variants.py --pilot variant_runs/<pilot-id>
-python3 report_variants.py variant_runs/<main-id>
+python3 analyze.py  # reads results/*.csv
 ```

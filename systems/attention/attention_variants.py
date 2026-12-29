@@ -1,4 +1,9 @@
-"""Attention implementations, independent of benchmark scheduling and timing."""
+"""Attention implementations, independent of benchmark scheduling and timing.
+
+Usage:  imported by run_variants.py
+Inputs: a list of (q, k, v) tensors, one per request
+Output: for each method, a Prepared object with the attention call and the output split
+"""
 
 from dataclasses import dataclass
 from itertools import accumulate

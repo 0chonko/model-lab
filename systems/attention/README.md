@@ -1,60 +1,53 @@
 # Attention batching
 
-Source-only copy of the attention padding and batching experiments from PMMP's
-`Larger-Deliverables/Evidence/attention/`. Run outputs, telemetry, reports,
-figures, and cached files are not included.
+## Motivation
 
-The scripts compare exact-length PyTorch SDPA with padded and alternative
-batching paths. Every timed method is checked against exact-length outputs.
-See [the baseline protocol](PROTOCOL.md) and [the alternatives protocol](VARIANTS_PROTOCOL.md)
-for workloads, timing scopes, acceptance thresholds, and limitations.
+A server often holds several short prompts next to a long one. Is it faster to pack them into one attention call than to call attention once per request? Here it was not, once building the inputs was counted. [Full write-up](https://blog.0chonko.dev/blog/when-packed-attention-loses-to-a-loop/).
 
-## Figures
+## Setup
 
-The diagrams and plots below are copied from the matching attention article
-and its figure assets in the author's `0chonko.github.io` site repository.
-Plots use the recorded measurements described in the protocols.
+Attention only, on random Q, K and V tensors: four heads of width 64, noncausal, no dropout. RTX 3060 Ti (8 GB), PyTorch 2.13.0 with CUDA 13.0. Runs were made on 6 December 2026. 12 fresh processes; ratios are medians of per-process ratios with 95% bootstrap intervals. Every timed method is checked against the exact-length outputs.
 
-![Dense padding and packed requests for one attention call](figures/variant_layout.svg)
+## Result
 
-![Measured attention batching alternatives across workloads and timing scopes](figures/variant_results.svg)
+BF16, seven requests of 64 tokens and one of 1,024, milliseconds per batch:
 
-![Packed variable-length attention versus the exact-length loop on the severe BF16 workload](figures/comparison-packed-loop.svg)
+| Method | Preparation counted | Inputs prebuilt |
+| --- | ---: | ---: |
+| Length buckets | 0.115 | 0.058 |
+| Exact-length loop | 0.140 | 0.131 |
+| Packed (`varlen_attn`) | 0.241 | 0.092 |
+| Compact mask | 0.558 | 0.432 |
+| Dense padding | 0.679 | 0.530 |
+| FlexAttention | 1.379 | 0.108 |
 
-![Packed variable-length attention versus dense padding on the severe BF16 workload](figures/comparison-packed-dense.svg)
+Packed attention was 0.353 times dense padding [0.316, 0.381] but 1.738 times the loop [1.680, 1.753].
 
-![Length buckets versus the exact-length loop on the severe BF16 workload](figures/comparison-buckets-loop.svg)
+![Packed attention and length buckets relative to the exact-length loop on five BF16 workloads](results.png)
 
-![Compact mask versus dense mask on the short FP32 workload](figures/comparison-compact-dense.svg)
+## Files
 
-## Checks
+| File | Content |
+| --- | --- |
+| [attention_variants.py](attention_variants.py) | The methods |
+| [run_variants.py](run_variants.py) | Paired measurements |
+| [pad_waste.py](pad_waste.py) | Earlier sweep of dense padding against the loop, and shared checks |
+| [analyze.py](analyze.py) | Ratios and intervals from the CSVs |
+| [results/](results/) | Mean milliseconds per batch for each process and case |
 
-From this directory:
+Acceptance thresholds and timing scopes are in [PROTOCOL.md](PROTOCOL.md) and [VARIANTS_PROTOCOL.md](VARIANTS_PROTOCOL.md).
 
-```sh
-python pad_waste.py --check-only
-```
-
-This runs the small FP64 correctness oracle on CUDA when available, otherwise
-CPU. Full measurements require a CUDA GPU; the alternative runner also
-requires CUDA BF16 and PyTorch support for `torch.nn.attention.varlen`.
-
-## Measurements
-
-Run the baseline pilot and then a repeated run:
+## Reproduce
 
 ```sh
-python pad_waste.py
-python pad_waste.py --pilot runs/<pilot-id>
+python systems/attention/analyze.py            # tables, Python only
+python systems/attention/pad_waste.py --check-only
+python systems/attention/run_variants.py       # needs a CUDA GPU
 ```
 
-Run the alternatives pilot and repeated run:
+## Limits
 
-```sh
-python run_variants.py --output variant_runs
-python run_variants.py --output variant_runs --pilot variant_runs/<pilot-id>
-```
-
-Outputs are written under ignored run directories. They include environment
-and process-boundary GPU telemetry. Review and remove any sensitive fields
-before sharing generated output.
+- Attention only, not a Transformer block or a server. Most timings are well under 2 ms.
+- One GPU, one session, unlocked clocks.
+- The loop starts from the separate tensors it consumes, so it prepares nothing. A server holding packed inputs would pay less of the packing cost.
+- The CSVs keep per-process means. Telemetry and the individual timing blocks are not included.

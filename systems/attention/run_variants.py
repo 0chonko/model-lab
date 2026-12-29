@@ -1,4 +1,9 @@
-"""Execute, verify, and save paired attention-variant measurements."""
+"""Execute, verify, and save paired attention-variant measurements.
+
+Usage:  python run_variants.py [--pilot variant_runs/<id>]  (needs a CUDA GPU with BF16)
+Inputs: attention_variants.py methods on random tensors from fixed seeds
+Output: variant_runs/<id>/ with one JSON file per worker process
+"""
 
 import argparse
 import hashlib
