@@ -9,6 +9,7 @@ Recorded experiments in OCR catalog segmentation, parameter-efficient fine-tunin
 | [Fused MoE dispatch](systems/fused_dispatch/) | CUDA-event timings for PyTorch gather and four CUDA variants across four input shapes on an RTX 3060 Ti | [Dispatch timings](systems/fused_dispatch/timings.csv) |
 | [Qwen training-step profiling](systems/step_profile/) | Operator costs and sampled GPU memory across forward, backward, and AdamW phases | [Operator profile](systems/step_profile/qwen_operator_profile.csv), [Memory timeline](systems/step_profile/qwen_memory_timeline.csv) |
 | [Attention batching](systems/attention/) | Correctness-gated comparisons of exact-length, padded, compact-mask, bucketed, packed-varlen, and FlexAttention paths | [Variant timings](systems/attention/results/variants.csv), [Padding timings](systems/attention/results/padding.csv) |
+| [vLLM logprobs](systems/vllm_logprobs/) | Planted bugs in Transformers, and how far vLLM logprobs move across settings and execution paths on Qwen3-0.6B | [Per-prompt scores](systems/vllm_logprobs/results/scores.csv.gz), [Repeat test](systems/vllm_logprobs/results/repeat.csv) |
 
 ## Run the local checks
 
