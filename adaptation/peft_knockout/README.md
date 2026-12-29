@@ -31,6 +31,7 @@ SHiRA was added to the final check after seeing the round results, so its row is
 | [results/knockout.csv](results/knockout.csv) | Selection rounds, plus DeLoRA at lower strength |
 | [results/final.csv](results/final.csv) | Final check, 8 seeds |
 | [results/repeat.csv](results/repeat.csv) | Partial repeat of step 100, stopped early |
+| [figures/](figures/) | All figures of the study, with an index |
 
 ## Reproduce
 
@@ -52,4 +53,4 @@ python adaptation/peft_knockout/knockout.py --entry lora --lr 1e-4 --steps 100 -
 - One small model, one task, one seed until the final check.
 - `knockout.py` is a shortened version of the code that made the CSVs. It builds the same data split and trained parameter counts, and LoRA's first training loss matches on CPU (2.4530 against 2.4522). It has not been rerun on a GPU. It trains from step 0 and does not resume.
 - The recorded runs used PEFT with unmerged quantization patches on top of `ffbece50`. They touch the code of DeLoRA, GraLoRA, HRA and WaveFT. Nothing here was quantized, but these four have not been rerun on the unpatched commit.
-- The weight-overlap and gradient analyses in the write-up are not included here.
+- The weight-overlap and gradient analyses are included only as [figures](figures/), without their code or data.

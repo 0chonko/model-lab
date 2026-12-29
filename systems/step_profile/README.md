@@ -26,3 +26,5 @@ These exports are from the original CUDA training profiler for Qwen2.5-0.5B-Inst
 
 - [Operator profile](qwen_operator_profile.csv) reports total and self CPU and CUDA times in microseconds, along with call counts and profiler memory deltas in bytes. Total times can include nested operations.
 - [Memory timeline](qwen_memory_timeline.csv) reports elapsed milliseconds and memory in decimal MB. Rows identify forward (`fwd`), backward (`bwd`), and optimizer (`opt`) phases. `activ_mb` is the allocation remaining after subtracting parameters, gradients, and optimizer state. `autograd_mb` counts tensors saved for backward. These columns describe overlapping accounting views.
+
+More figures, with an index, are in [figures/](figures/).

@@ -75,6 +75,8 @@ The smoke run trains, saves, reloads, and scores an adapter. The default trainin
 
 ![Synthetic rank sweep and exact matches by checkpoint on the clean catalog split](results.png)
 
+More figures, with an index, are in [figures/](figures/).
+
 ## Synthetic catalog rank sweep
 
 LFM2‑700M on RTX 3060 Ti, BF16, 30 optimizer steps, seed 7, attention projections only. Both adapters used batch size one, the same split and generation budget, and a constant alpha-to-rank ratio of two.

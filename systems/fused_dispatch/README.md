@@ -25,6 +25,8 @@ The RTX 3060 Ti runs used top-2 routing. Times are milliseconds.
 
 Vectorizing the pack step improved the fused path at these shapes. Privatizing the histogram and then changing top‑2 had little effect in the recorded comparisons. The largest shape still favored the PyTorch reference. These are single-device results from the original CUDA benchmark.
 
+More figures, with an index, are in [figures/](figures/).
+
 ## Nsight Systems capture
 
 For the 4,096-token, width-4,096, 32-expert shape, the PyTorch baseline issued 19,650 kernel launches and 3,300 stream synchronizations over 50 timed iterations. The v6 vectorized path used five launches per iteration and had no stream synchronization in the timed loop. Its gate GEMM accounted for 75.8% of GPU kernel time and packing accounted for 23.2%.

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1190" role="img" aria-labelledby="title description">
+  <title id="title">Four ways to batch attention inside an LLM serving a group of requests</title>
+  <desc id="description">Three clients send text to a serving endpoint. The server tokenizes each request and schedules a prefill batch. At an attention layer, a compact mask keeps a rectangular padded batch but stores key validity once per request; length buckets put similar lengths in separate smaller batches; packed varlen joins only valid tokens and supplies request offsets; FlexAttention joins valid tokens and uses a block mask to control which queries can see which keys. Each path returns per-request activations to the remaining model layers. The server then generates and streams new tokens to the corresponding clients.</desc>
+  <defs>
+    <pattern id="padding" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#eef2f6"/>
+      <path d="M-2 2l4-4M0 8l8-8M6 10l4-4" stroke="#697787" stroke-width="1.3"/>
+    </pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#43576a"/>
+    </marker>
+    <g id="packed">
+      <rect width="60" height="24" fill="#206391"/>
+      <rect x="60" width="100" height="24" fill="#216b58"/>
+      <rect x="160" width="160" height="24" fill="#794884"/>
+      <path d="M60 0v24m100-24v24" stroke="white" stroke-width="2"/>
+      <g fill="white" text-anchor="middle" font-weight="700" font-size="14">
+        <text x="30" y="17">A</text><text x="110" y="17">B</text><text x="240" y="17">C</text>
+      </g>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="998" height="1188" rx="14" fill="white" stroke="#c7d2dc" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#172b3a">
+    <text x="30" y="44" font-size="27" font-weight="700">From incoming text to attention inside an LLM</text>
+    <text x="30" y="72" font-size="16">One example prefill batch. The four paths below are alternatives at the same attention layer.</text>
+
+    <g fill="#f3f6f9" stroke="#bcc9d5">
+      <rect x="30" y="100" width="350" height="130" rx="8"/>
+      <rect x="415" y="100" width="215" height="130" rx="8"/>
+      <rect x="665" y="100" width="305" height="130" rx="8"/>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="46" y="128">1 · Clients send prompts to the API</text>
+      <text x="431" y="128">2 · Server tokenizes</text>
+      <text x="681" y="128">3 · Scheduler forms a batch</text>
+    </g>
+    <g font-size="15">
+      <text x="46" y="154">A  “Hi!”</text>
+      <text x="46" y="179">B  “Explain tides.”</text>
+      <text x="46" y="204">C  “Summarize this article…”</text>
+      <text x="431" y="154">A → 3 token IDs</text>
+      <text x="431" y="179">B → 5 token IDs</text>
+      <text x="431" y="204">C → 8 token IDs</text>
+      <text x="681" y="154">Requests wait until selected.</text>
+      <text x="681" y="179">Embedding and layer projections</text>
+      <text x="681" y="204">produce queries, keys, and values.</text>
+    </g>
+    <g fill="none" stroke="#43576a" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M385 165h25"/><path d="M635 165h25"/><path d="M818 234v24"/>
+    </g>
+    <text x="30" y="253" font-size="13" fill="#43576a">Text and token counts are illustrative; actual counts depend on the tokenizer.</text>
+    <text x="30" y="289" font-size="21" font-weight="700">4 · Choose how the attention layer handles unequal lengths</text>
+    <text x="30" y="315" font-size="15">References: the exact loop runs A, B, and C separately. Dense padding runs one 3 × 8 batch with a full mask.</text>
+
+    <g fill="#f8fafc" stroke="#bcc9d5">
+      <rect x="30" y="336" width="455" height="257" rx="8"/>
+      <rect x="515" y="336" width="455" height="257" rx="8"/>
+      <rect x="30" y="611" width="455" height="267" rx="8"/>
+      <rect x="515" y="611" width="455" height="267" rx="8"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="47" y="369">4a · Compact key mask</text>
+      <text x="532" y="369">4b · Length buckets</text>
+      <text x="47" y="644">4c · Packed variable-length attention</text>
+      <text x="532" y="644">4d · FlexAttention with a block mask</text>
+    </g>
+    <g font-size="15">
+      <text x="47" y="396">Pad to 8. Store one Boolean flag per key.</text>
+      <text x="532" y="396">Group by next power of two; pad to each group’s max.</text>
+      <text x="47" y="671">Concatenate valid tokens. Pass the boundary offsets.</text>
+      <text x="532" y="671">Concatenate valid tokens. Apply a mask over pairs.</text>
+    </g>
+
+    <g font-size="14">
+      <text x="54" y="423" font-weight="700">Padded tensor rows</text>
+      <text x="277" y="423" font-weight="700">Key validity · 1 = valid</text>
+      <text x="54" y="452">A</text><text x="54" y="479">B</text><text x="54" y="506">C</text>
+      <text x="277" y="452" font-family="monospace">1 1 1 0 0 0 0 0</text>
+      <text x="277" y="479" font-family="monospace">1 1 1 1 1 0 0 0</text>
+      <text x="277" y="506" font-family="monospace">1 1 1 1 1 1 1 1</text>
+      <rect x="80" y="436" width="60" height="20" fill="#206391"/>
+      <rect x="140" y="436" width="100" height="20" fill="url(#padding)"/>
+      <rect x="80" y="463" width="100" height="20" fill="#216b58"/>
+      <rect x="180" y="463" width="60" height="20" fill="url(#padding)"/>
+      <rect x="80" y="490" width="160" height="20" fill="#794884"/>
+      <text x="54" y="545" font-weight="700">One batched attention call</text>
+      <text x="54" y="568">The same key-validity row is reused for every query.</text>
+    </g>
+
+    <g font-size="14">
+      <text x="539" y="426" font-weight="700">Bucket ≤4</text>
+      <text x="714" y="426" font-weight="700">Bucket ≤8</text>
+      <text x="539" y="452">A</text><text x="714" y="452">B</text><text x="714" y="479">C</text>
+      <rect x="565" y="436" width="60" height="20" fill="#206391"/>
+      <rect x="740" y="436" width="100" height="20" fill="#216b58"/>
+      <rect x="840" y="436" width="60" height="20" fill="url(#padding)"/>
+      <rect x="740" y="463" width="160" height="20" fill="#794884"/>
+      <text x="565" y="507">Runs at length 3</text>
+      <text x="740" y="507">Runs at length 8</text>
+      <text x="539" y="545" font-weight="700">Two attention calls · one per bucket</text>
+      <text x="539" y="568">Less padding; a serving scheduler may add queue wait.</text>
+    </g>
+
+    <use xlink:href="#packed" x="55" y="717"/>
+    <g font-size="14">
+      <text x="55" y="704" font-weight="700">One 16-token buffer</text>
+      <path d="M55 743v8m60-8v8m100-8v8m160-8v8" stroke="#43576a"/>
+      <g text-anchor="middle">
+        <text x="55" y="769">0</text><text x="115" y="769">3</text>
+        <text x="215" y="769">8</text><text x="375" y="769">16</text>
+      </g>
+      <text x="55" y="798">Offsets split the buffer back into A, B, and C.</text>
+      <text x="55" y="831" font-weight="700">One packed attention call</text>
+      <text x="55" y="854">The kernel uses offsets to keep requests separate.</text>
+    </g>
+
+    <use xlink:href="#packed" transform="translate(545 706) scale(.75 1)"/>
+    <text x="545" y="698" font-size="14" font-weight="700">Packed tokens</text>
+    <g font-size="13">
+      <text x="798" y="698" font-weight="700">Keys →</text>
+      <text x="727" y="764">Queries ↓</text>
+      <rect x="798" y="711" width="144" height="144" fill="#e9eef3" stroke="#8292a2"/>
+      <path d="M825 711v144m45-144v144M798 738h144m-144 45h144" fill="none" stroke="#a2afbb"/>
+      <path d="M798 711h9v9h9v9h9v9h-27Z" fill="#206391"/>
+      <path d="M825 738h9v9h9v9h9v9h9v9h9v9h-45Z" fill="#216b58"/>
+      <path d="M870 783h9v9h9v9h9v9h9v9h9v9h9v9h9v9h9v9h-72Z" fill="#794884"/>
+      <text x="545" y="770">Colored areas: same request</text>
+      <text x="545" y="791">and current or earlier tokens.</text>
+      <text x="545" y="831" font-weight="700">One masked attention call</text>
+      <text x="545" y="854">Mask shown at token level.</text>
+    </g>
+
+    <path d="M500 882v24" fill="none" stroke="#43576a" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="30" y="913" width="940" height="180" rx="8" fill="#f3f6f9" stroke="#bcc9d5"/>
+    <text x="47" y="946" font-size="20" font-weight="700">5 · Continue the model forward pass and stream responses</text>
+    <g font-size="15">
+      <text x="47" y="974">Keep only valid-token outputs and preserve which activations belong to A, B, and C.</text>
+      <text x="47" y="998">Prefill produces first-token scores and caches each request’s keys and values for subsequent decode steps.</text>
+      <text x="47" y="1022">As tokens are generated, the API streams the corresponding text chunks back to each client.</text>
+    </g>
+    <g font-size="14" font-weight="700">
+      <rect x="47" y="1040" width="277" height="34" rx="5" fill="#e1edf6" stroke="#206391"/>
+      <rect x="340" y="1040" width="287" height="34" rx="5" fill="#e2f0eb" stroke="#216b58"/>
+      <rect x="643" y="1040" width="307" height="34" rx="5" fill="#f1e7f3" stroke="#794884"/>
+      <text x="59" y="1062">“Hello” + “!” → client A</text>
+      <text x="352" y="1062">“Tides” + “ are driven…” → client B</text>
+      <text x="655" y="1062">“The article” + “ argues…” → client C</text>
+    </g>
+    <g font-size="14" fill="#43576a">
+      <text x="30" y="1125">The benchmark times a noncausal attention component. The decoder-only LLM example also applies causal masking.</text>
+      <text x="30" y="1148">Hatching marks padding. Queueing, tokenization, other layers, decoding, and streaming were not timed.</text>
+    </g>
+  </g>
+</svg>

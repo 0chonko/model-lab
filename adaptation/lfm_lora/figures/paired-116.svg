@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" role="img" aria-labelledby="title desc">
+<title id="title">Paired final-step strict-decoded outcomes</title>
+<desc id="desc">Matrix comparing QKV-only and QKV plus MLP on 93 clean and 23 reconstructed paired verdicts at checkpoint 1505.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#10243a}.title{font-size:25px;font-weight:700}.sub{font-size:15px}.head{font-size:16px;font-weight:700}.row{font-size:20px;font-weight:700}.cell{font-size:19px;font-weight:700}.note{font-size:14px}</style>
+<text x="34" y="42" class="title">Paired final-step outcomes</text>
+<text x="34" y="69" class="sub">Strict decoded verdicts · checkpoint 1505 · paired IDs</text>
+<text x="325.0" y="119" text-anchor="middle" class="head">Clean</text>
+<text x="325.0" y="137" text-anchor="middle" class="note">n = 93</text>
+<text x="455.0" y="119" text-anchor="middle" class="head">Reconstructed</text>
+<text x="455.0" y="137" text-anchor="middle" class="note">n = 23</text>
+<text x="30" y="175" class="head">joint success</text>
+<rect x="265" y="145" width="120" height="48" rx="8" fill="#006699" fill-opacity=".12" stroke="#006699" stroke-width="2"/>
+<text x="325.0" y="166" text-anchor="middle" class="cell">70 / 93</text>
+<text x="325.0" y="185" text-anchor="middle" class="note">75.3%</text>
+<rect x="395" y="145" width="120" height="48" rx="8" fill="#ad4600" fill-opacity=".12" stroke="#ad4600" stroke-width="2"/>
+<text x="455.0" y="166" text-anchor="middle" class="cell">1 / 23</text>
+<text x="455.0" y="185" text-anchor="middle" class="note">4.3%</text>
+<text x="30" y="239" class="head">joint failure</text>
+<rect x="265" y="209" width="120" height="48" rx="8" fill="#006699" fill-opacity=".12" stroke="#006699" stroke-width="2"/>
+<text x="325.0" y="230" text-anchor="middle" class="cell">16 / 93</text>
+<text x="325.0" y="249" text-anchor="middle" class="note">17.2%</text>
+<rect x="395" y="209" width="120" height="48" rx="8" fill="#ad4600" fill-opacity=".12" stroke="#ad4600" stroke-width="2"/>
+<text x="455.0" y="230" text-anchor="middle" class="cell">21 / 23</text>
+<text x="455.0" y="249" text-anchor="middle" class="note">91.3%</text>
+<text x="30" y="303" class="head">QKV-only wins</text>
+<rect x="265" y="273" width="120" height="48" rx="8" fill="#006699" fill-opacity=".12" stroke="#006699" stroke-width="2"/>
+<text x="325.0" y="294" text-anchor="middle" class="cell">1 / 93</text>
+<text x="325.0" y="313" text-anchor="middle" class="note">1.1%</text>
+<rect x="395" y="273" width="120" height="48" rx="8" fill="#ad4600" fill-opacity=".12" stroke="#ad4600" stroke-width="2"/>
+<text x="455.0" y="294" text-anchor="middle" class="cell">1 / 23</text>
+<text x="455.0" y="313" text-anchor="middle" class="note">4.3%</text>
+<text x="30" y="367" class="head">QKV+MLP wins</text>
+<rect x="265" y="337" width="120" height="48" rx="8" fill="#006699" fill-opacity=".12" stroke="#006699" stroke-width="2"/>
+<text x="325.0" y="358" text-anchor="middle" class="cell">6 / 93</text>
+<text x="325.0" y="377" text-anchor="middle" class="note">6.5%</text>
+<rect x="395" y="337" width="120" height="48" rx="8" fill="#ad4600" fill-opacity=".12" stroke="#ad4600" stroke-width="2"/>
+<text x="455.0" y="358" text-anchor="middle" class="cell">0 / 23</text>
+<text x="455.0" y="377" text-anchor="middle" class="note">0.0%</text>
+<text x="30" y="425" class="note">Cells show count / subset size and percent.</text>
+<text x="30" y="450" class="note">Outcomes are mutually exclusive; paired IDs, strict decoded exact verdicts.</text>
+<text x="30" y="475" class="note">1505: QKV-only run vs QKV+MLP run.</text>
+</svg>

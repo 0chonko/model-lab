@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="27 333 461 263">
+  <title>Exact-length loop</title>
+  <defs/>
+  <g font-family="system-ui, sans-serif" fill="#172b3a">
+    <g fill="#f8fafc" stroke="#bcc9d5">
+      <rect x="30" y="336" width="455" height="257" rx="8"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="47" y="369">Exact-length loop</text>
+    </g>
+    <g font-size="15">
+      <text x="47" y="396">Run each request at its true length.</text>
+    </g>
+    <g font-size="14">
+      <text x="54" y="423" font-weight="700">Unpadded tensor rows</text>
+      <text x="54" y="452">A</text>
+      <text x="54" y="479">B</text>
+      <text x="54" y="506">C</text>
+      <rect x="80" y="436" width="60" height="20" fill="#206391"/>
+      <rect x="80" y="463" width="100" height="20" fill="#216b58"/>
+      <rect x="80" y="490" width="160" height="20" fill="#794884"/>
+      <text x="54" y="545" font-weight="700">Three separate attention calls</text>
+      <text x="54" y="568">A runs at length 3, B at 5, and C at 8.</text>
+    </g>
+  </g>
+</svg>

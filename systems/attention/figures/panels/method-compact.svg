@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="27 333 461 263">
+  <title>Compact key mask</title>
+  <defs>
+    <pattern id="padding" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#eef2f6"/>
+      <path d="M-2 2l4-4M0 8l8-8M6 10l4-4" stroke="#697787" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+  <g font-family="system-ui, sans-serif" fill="#172b3a">
+    <g fill="#f8fafc" stroke="#bcc9d5">
+      <rect x="30" y="336" width="455" height="257" rx="8"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="47" y="369">Compact key mask</text>
+    </g>
+    <g font-size="15">
+      <text x="47" y="396">Pad to 8. Store one Boolean flag per key.</text>
+    </g>
+    <g font-size="14">
+      <text x="54" y="423" font-weight="700">Padded tensor rows</text>
+      <text x="277" y="423" font-weight="700">Key validity · 1 = valid</text>
+      <text x="54" y="452">A</text>
+      <text x="54" y="479">B</text>
+      <text x="54" y="506">C</text>
+      <text x="277" y="452" font-family="monospace">1 1 1 0 0 0 0 0</text>
+      <text x="277" y="479" font-family="monospace">1 1 1 1 1 0 0 0</text>
+      <text x="277" y="506" font-family="monospace">1 1 1 1 1 1 1 1</text>
+      <rect x="80" y="436" width="60" height="20" fill="#206391"/>
+      <rect x="140" y="436" width="100" height="20" fill="url(#padding)"/>
+      <rect x="80" y="463" width="100" height="20" fill="#216b58"/>
+      <rect x="180" y="463" width="60" height="20" fill="url(#padding)"/>
+      <rect x="80" y="490" width="160" height="20" fill="#794884"/>
+      <text x="54" y="545" font-weight="700">One batched attention call</text>
+      <text x="54" y="568">The same key-validity row is reused for every query.</text>
+    </g>
+  </g>
+</svg>

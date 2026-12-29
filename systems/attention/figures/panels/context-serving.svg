@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 631">
+  <title>From incoming text to attention inside an LLM</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#43576a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="629" rx="14" fill="white" stroke="#c7d2dc" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#172b3a">
+    <text x="30" y="44" font-size="27" font-weight="700">From incoming text to attention inside an LLM</text>
+    <text x="30" y="72" font-size="16">One example prefill batch, from incoming prompts to streamed tokens.</text>
+    <g fill="#f3f6f9" stroke="#bcc9d5">
+      <rect x="30" y="100" width="350" height="130" rx="8"/>
+      <rect x="415" y="100" width="215" height="130" rx="8"/>
+      <rect x="665" y="100" width="305" height="130" rx="8"/>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="46" y="128">1 · Clients send prompts to the API</text>
+      <text x="431" y="128">2 · Server tokenizes</text>
+      <text x="681" y="128">3 · Scheduler forms a batch</text>
+    </g>
+    <g font-size="15">
+      <text x="46" y="154">A  “Hi!”</text>
+      <text x="46" y="179">B  “Explain tides.”</text>
+      <text x="46" y="204">C  “Summarize this article…”</text>
+      <text x="431" y="154">A → 3 token IDs</text>
+      <text x="431" y="179">B → 5 token IDs</text>
+      <text x="431" y="204">C → 8 token IDs</text>
+      <text x="681" y="154">Requests wait until selected.</text>
+      <text x="681" y="179">Embedding and layer projections</text>
+      <text x="681" y="204">produce queries, keys, and values.</text>
+    </g>
+    <g fill="none" stroke="#43576a" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M385 165h25"/>
+      <path d="M635 165h25"/>
+      <path d="M818 234v24"/>
+    </g>
+    <text x="30" y="253" font-size="13" fill="#43576a">Text and token counts are illustrative; actual counts depend on the tokenizer.</text>
+    <text x="30" y="289" font-size="21" font-weight="700">4 · Run prefill attention with one of the methods below</text>
+    <path d="M500 882v24" fill="none" stroke="#43576a" stroke-width="2" marker-end="url(#arrow)" transform="translate(0 -559)"/>
+    <rect x="30" y="913" width="940" height="180" rx="8" fill="#f3f6f9" stroke="#bcc9d5" transform="translate(0 -559)"/>
+    <text x="47" y="946" font-size="20" font-weight="700" transform="translate(0 -559)">5 · Continue the model forward pass and stream responses</text>
+    <g font-size="15" transform="translate(0 -559)">
+      <text x="47" y="974">Keep only valid-token outputs and preserve which activations belong to A, B, and C.</text>
+      <text x="47" y="998">Prefill produces first-token scores and caches each request’s keys and values for subsequent decode steps.</text>
+      <text x="47" y="1022">As tokens are generated, the API streams the corresponding text chunks back to each client.</text>
+    </g>
+    <g font-size="14" font-weight="700" transform="translate(0 -559)">
+      <rect x="47" y="1040" width="277" height="34" rx="5" fill="#e1edf6" stroke="#206391"/>
+      <rect x="340" y="1040" width="287" height="34" rx="5" fill="#e2f0eb" stroke="#216b58"/>
+      <rect x="643" y="1040" width="307" height="34" rx="5" fill="#f1e7f3" stroke="#794884"/>
+      <text x="59" y="1062">“Hello” + “!” → client A</text>
+      <text x="352" y="1062">“Tides” + “ are driven…” → client B</text>
+      <text x="655" y="1062">“The article” + “ argues…” → client C</text>
+    </g>
+    <g font-size="14" fill="#43576a" transform="translate(0 -559)">
+      <text x="30" y="1125">The benchmark times a noncausal attention component. The decoder-only LLM example also applies causal masking.</text>
+      <text x="30" y="1148">Hatching marks padding. Queueing, tokenization, other layers, decoding, and streaming were not timed.</text>
+    </g>
+  </g>
+</svg>

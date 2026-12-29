@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="27 608 461 273">
+  <title>Packed variable-length attention</title>
+  <defs>
+    <g id="packed">
+      <rect width="60" height="24" fill="#206391"/>
+      <rect x="60" width="100" height="24" fill="#216b58"/>
+      <rect x="160" width="160" height="24" fill="#794884"/>
+      <path d="M60 0v24m100-24v24" stroke="white" stroke-width="2"/>
+      <g fill="white" text-anchor="middle" font-weight="700" font-size="14">
+        <text x="30" y="17">A</text>
+        <text x="110" y="17">B</text>
+        <text x="240" y="17">C</text>
+      </g>
+    </g>
+  </defs>
+  <g font-family="system-ui, sans-serif" fill="#172b3a">
+    <g fill="#f8fafc" stroke="#bcc9d5">
+      <rect x="30" y="611" width="455" height="267" rx="8"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="47" y="644">Packed variable-length attention</text>
+    </g>
+    <g font-size="15">
+      <text x="47" y="671">Concatenate valid tokens. Pass the boundary offsets.</text>
+    </g>
+    <use xlink:href="#packed" x="55" y="717"/>
+    <g font-size="14">
+      <text x="55" y="704" font-weight="700">One 16-token buffer</text>
+      <path d="M55 743v8m60-8v8m100-8v8m160-8v8" stroke="#43576a"/>
+      <g text-anchor="middle">
+        <text x="55" y="769">0</text>
+        <text x="115" y="769">3</text>
+        <text x="215" y="769">8</text>
+        <text x="375" y="769">16</text>
+      </g>
+      <text x="55" y="798">Offsets split the buffer back into A, B, and C.</text>
+      <text x="55" y="831" font-weight="700">One packed attention call</text>
+      <text x="55" y="854">The kernel uses offsets to keep requests separate.</text>
+    </g>
+  </g>
+</svg>

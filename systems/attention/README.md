@@ -34,6 +34,7 @@ Packed attention was 0.353 times dense padding [0.316, 0.381] but 1.738 times th
 | [pad_waste.py](pad_waste.py) | Earlier sweep of dense padding against the loop, and shared checks |
 | [analyze.py](analyze.py) | Ratios and intervals from the CSVs |
 | [results/](results/) | Mean milliseconds per batch for each process and case |
+| [figures/](figures/) | All figures, with an index |
 
 Acceptance thresholds and timing scopes are in [PROTOCOL.md](PROTOCOL.md) and [VARIANTS_PROTOCOL.md](VARIANTS_PROTOCOL.md).
 
