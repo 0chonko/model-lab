@@ -1,10 +1,11 @@
 # Model Lab
 
-Recorded experiments in OCR catalog segmentation and GPU performance. The reports include measurement setups, results, and limitations.
+Recorded experiments in OCR catalog segmentation, parameter-efficient fine-tuning and GPU performance. The reports include measurement setups, results, and limitations.
 
 | Experiment | What was measured | Data |
 | --- | --- | --- |
 | [OCR catalog segmentation with LoRA](adaptation/lfm_lora/) | Checkpoint scores on 93 clean catalog rows and exact span reproduction on two long-page evaluation sets | [Checkpoint scores](adaptation/lfm_lora/clean_checkpoint_scores.csv) |
+| [PEFT methods against a tuned LoRA](adaptation/peft_knockout/) | Held-out loss for 21 adapter methods and LoRA on Qwen3-0.6B, with an 8-seed final check | [Selection rounds](adaptation/peft_knockout/results/knockout.csv), [Final check](adaptation/peft_knockout/results/final.csv) |
 | [Fused MoE dispatch](systems/fused_dispatch/) | CUDA-event timings for PyTorch gather and four CUDA variants across four input shapes on an RTX 3060 Ti | [Dispatch timings](systems/fused_dispatch/timings.csv) |
 | [Qwen training-step profiling](systems/step_profile/) | Operator costs and sampled GPU memory across forward, backward, and AdamW phases | [Operator profile](systems/step_profile/qwen_operator_profile.csv), [Memory timeline](systems/step_profile/qwen_memory_timeline.csv) |
 
