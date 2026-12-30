@@ -2,7 +2,7 @@
 
 ## Motivation
 
-Does another PEFT method learn a task faster than LoRA, meaning a lower loss on unseen questions after the same number of training steps? Here none was shown to. That does not prove LoRA is best: most methods were dropped after one seed. [Full write-up](https://blog.0chonko.dev/blog/can-another-peft-method-beat-lora/).
+Does another PEFT method learn a task faster than LoRA, meaning a lower loss on unseen questions after the same number of training steps? Here none was shown to. That does not prove LoRA is best: most methods were dropped after one seed.
 
 ## Setup
 

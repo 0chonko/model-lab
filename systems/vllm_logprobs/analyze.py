@@ -1,4 +1,4 @@
-"""Recompute the write-up's numbers from the recorded scores.
+"""Recompute the reported numbers from the recorded scores.
 
 Usage:  python analyze.py                (from results/)
         python analyze.py collect        (rebuild results/scores.csv.gz from your own runs/)

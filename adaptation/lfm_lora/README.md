@@ -22,11 +22,11 @@ The library migration needs one record per reference. These runs trained on abou
 | Clean LFM3-1.7B | 81/93 | 84/93 | 29/32 |
 | Mixed clean and long catalogs, LFM2-700M | 82/93 | 83/93 | 29/32 |
 
-The final scores come from the blog’s unified re-score. The old parser treated the leading `12.` in `12. Jahrhundert` as list numbering and could drop it from a valid span. Fixing the parser raised the noisy MLP run from 56 to 69 exact matches on the same raw output. The comparable clean-training score was 71. All of these evaluations used clean inputs, so the comparison measures the effect of noise in training.
+The final scores come from a unified re-score. The old parser treated the leading `12.` in `12. Jahrhundert` as list numbering and could drop it from a valid span. Fixing the parser raised the noisy MLP run from 56 to 69 exact matches on the same raw output. The comparable clean-training score was 71. All of these evaluations used clean inputs, so the comparison measures the effect of noise in training.
 
 ![Smoothed training loss, token accuracy, entropy, and gradient norm across six catalog runs](training-metrics.svg)
 
-Dots mark the checkpoint with the highest validation exact match. In the hard-row oversampling run, smoothed training loss continued to fall after epoch 3 while validation exact match dropped from 73/93 to 66/93. The longer-context mixed-data run also saw about four times as many training tokens as the 1,536-token MLP runs, so the table compares recipes with different budgets. [Original LoRA ablation write-up](https://0chonko.github.io/blog/teaching-a-700m-model-to-cut-catalogs-lora-on-an-8gb-gpu/)
+Dots mark the checkpoint with the highest validation exact match. In the hard-row oversampling run, smoothed training loss continued to fall after epoch 3 while validation exact match dropped from 73/93 to 66/93. The longer-context mixed-data run also saw about four times as many training tokens as the 1,536-token MLP runs, so the table compares recipes with different budgets.
 
 ## Checkpoint evaluation data
 

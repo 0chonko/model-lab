@@ -2,7 +2,7 @@
 
 ## Motivation
 
-A server often holds several short prompts next to a long one. Is it faster to pack them into one attention call than to call attention once per request? Here it was not, once building the inputs was counted. [Full write-up](https://blog.0chonko.dev/blog/when-packed-attention-loses-to-a-loop/).
+A server often holds several short prompts next to a long one. Is it faster to pack them into one attention call than to call attention once per request? Here it was not, once building the inputs was counted.
 
 ## Setup
 

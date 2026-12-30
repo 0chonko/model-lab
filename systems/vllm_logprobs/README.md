@@ -2,7 +2,7 @@
 
 ## Motivation
 
-Logprobs can show an engine bug that output text hides, but only if you know how far they move when nothing is wrong. This plants bugs in Transformers to see what a logprob test catches, then measures how far vLLM's logprobs move across settings and execution paths. [Full write-up](https://blog.0chonko.dev/blog/what-moves-vllm-logprobs/).
+Logprobs can show an engine bug that output text hides, but only if you know how far they move when nothing is wrong. This plants bugs in Transformers to see what a logprob test catches, then measures how far vLLM's logprobs move across settings and execution paths.
 
 ## Setup
 
@@ -93,4 +93,4 @@ The `kernel-old` and `kernel-new` conditions need both libraries. Apply [the pat
 - Scoring replays fixed tokens, so it says nothing about free generation.
 - The planted-bug table is from Transformers, not vLLM.
 - FP8 activation rounding is not reproduced in its reference, so FP8 results are descriptive.
-- This code is condensed from the scripts that made the results. The condensed runners have not been rerun on a GPU. The figures are those of the write-up, and no plotting code is included.
+- This code is condensed from the scripts that made the results. The condensed runners have not been rerun on a GPU. No plotting code is included for the figures.
